@@ -1,0 +1,292 @@
+#Q: Music Player using JavaScript
+Create a music player interface using HTML & styled with CSS.
+Use JavaScript for audio control (play, pause, next, previous).
+Add functionality for showing song title, artist, duration.
+Include a progress bar and volume control.
+Bonus: Add playlist and autoplay features.
+
+#html code for music-player
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Music Player </title>
+  <link rel="stylesheet" href="musics.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    
+
+    <div class="screen playlist-screen">
+      <div class="top-section">
+        <div class="menu-icon">☰</div>
+        <div class="music-icon">🎵</div>
+        <h2>Ekkada Ekkada</h2>
+        <p>The Weeknd, Old Feel</p>
+        <div class="controls">
+          <button>⏮️</button>
+          <button class="play">▶️</button>
+          <button>⏭️</button>
+        </div>
+        <input type="range" min="0" max="100" value="30" class="progress-bar" />
+      </div>
+
+      <div class="playlist">
+        <h3>Playlist</h3>
+        <ul>
+          <li><strong>Adigo Alladigo</strong> - Jagadeka Veerudu Athiloka Sundari</li>
+          <li><strong>Aakashamlo Sagam</strong> - Chakravakam</li>
+          <li><strong>Andamaina Jeevitham</strong> - Devadasu</li>
+          <li><strong>Ee Jenda</strong> - Manmadhudu</li>
+          <li><strong>Ekkada Ekkada</strong> - Murari</li>
+          <li><strong>Inthaki Nuvvevaru</strong> - Devatha</li>
+          <li><strong>Jaya Jayahe Telangana</strong> - Adavi Ramudu</li>
+        </ul>
+
+      </div>
+    </div>
+    <div class="screen now-playing-screen">
+      <div class="top-bar">
+        <div class="menu-icon">☰</div>
+        <div class="heart-icon">❤️</div>
+      </div>
+      <div class="album-art">
+        <img src="https://thf.bing.com/th/id/OIP.Q-2GjwQoyde2RP7iIIcUBwHaDt?w=315&h=175&c=7&r=0&o=7&cb=thfc1&dpr=1.3&pid=1.7&rm=3" alt="album" />
+      </div>
+      <div class="curve-section"></div>
+      <div class="song-info">
+        <h2>Ekkada Ekkada</h2>
+        <p>The Weeknd, Old Feel</p>
+        <input type="range" min="0" max="100" value="25" class="progress-bar" />
+        <div class="controls">
+          <button>⏮️</button>
+          <button class="play">▶️</button>
+          <button>⏭️</button>
+        </div>
+        <p class="lyrics-hint">Swipe up for Lyrics</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="music.js"></script>
+</body>
+</html>
+
+
+
+#css code for music-player
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f257aa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image: url("https://png.pngtree.com/png-vector/20220616/ourmid/pngtree-musical-notes-audio-art-romantic-vector-png-image_13901898.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.app-container {
+  display: flex;
+  gap: 2rem;
+}
+
+.screen {
+  background-color: hsl(310, 37%, 97%);
+  width: 320px;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(237, 179, 227, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+
+.playlist-screen .top-section {
+  background: linear-gradient(135deg, #c8198e, #a80655);
+  color: #ffffff;
+  padding: 15px;
+  border-bottom-left-radius: 100px;
+  border-bottom-right-radius: 100px;
+  text-align: center;
+  position: relative;
+}
+
+.menu-icon,
+.music-icon,
+.heart-icon {
+  font-size: 20px;
+  position: absolute;
+  top: 20px;
+}
+
+.menu-icon {
+  left: 20px;
+}
+
+.music-icon,
+.heart-icon {
+  right: 20px;
+}
+
+.controls {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.play {
+  font-size: 28px;
+}
+
+.progress-bar {
+  width: 80%;
+  margin: auto;
+}
+
+.playlist {
+  padding: 20px;
+}
+
+.playlist h3 {
+  margin-bottom: 10px;
+}
+
+.playlist ul {
+  list-style: none;
+}
+
+.playlist li {
+  padding: 10px 0;
+  font-size: 14px;
+  border-bottom: 1px solid hwb(300 67% 13%);
+}
+
+
+.now-playing-screen {
+  background-color: hwb(0 100% 0%);
+  position: relative;
+  display: none; 
+}
+
+.top-bar {
+  padding: 20px;
+  background: none;
+  position: relative;
+}
+
+.album-art img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius:0 ;
+  display: inline-block;
+  
+}
+
+
+.curve-section {
+  background: #f7f7f7;
+  height: 60px;
+  border-top-left-radius: 100px;
+  border-top-right-radius: 100px;
+  margin-top: -30px;
+}
+
+.song-info {
+  padding: 20px;
+  text-align: center;
+  background: #f7f7f7;
+  border-top-left-radius: 80px;
+  border-top-right-radius: 80px;
+  margin-top: -40px;   
+  padding: 20px;
+  text-align: center;
+}
+
+.song-info h2 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.song-info p {
+  font-size: 14px;
+  color: hsl(0, 2%, 35%);
+  margin-bottom: 10px;
+}
+
+.lyrics-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: hsl(0, 5%, 65%);
+}
+
+
+#js code for music-player
+
+const playButtons = document.querySelectorAll('.play');
+const progressBars = document.querySelectorAll('.progress-bar');
+
+
+function togglePlay(button) {
+  if (button.textContent === '▶') {
+    button.textContent = '⏸';
+  } else {
+    button.textContent = '▶';
+  }
+}
+
+
+function animateProgressBar(bar) {
+  let value = parseInt(bar.value);
+  const interval = setInterval(() => {
+    if (value >= 100) {
+      clearInterval(interval);
+    } else {
+      value += 1;
+      bar.value = value;
+    }
+  }, 500);
+}
+
+playButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    togglePlay(button);
+    animateProgressBar(progressBars[index]);
+  });
+});
+
+const playlistScreen = document.querySelector('.playlist-screen');
+const nowPlayingScreen = document.querySelector('.now-playing-screen');
+
+
+document.querySelector('.playlist-screen h2').addEventListener('click', () => {
+  playlistScreen.style.display = 'none';
+  nowPlayingScreen.style.display = 'block';
+});
+
+
+document.querySelector('.album-art').addEventListener('click', () => {
+  nowPlayingScreen.style.display = 'none';
+  playlistScreen.style.display = 'block';
+});
